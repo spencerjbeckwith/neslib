@@ -1,0 +1,75 @@
+.include "input.inc"
+
+.segment INPUT_SEGMENT_ZP
+
+inputs_held:        .res INPUT_PLAYERS
+inputs_pressed:     .res INPUT_PLAYERS
+inputs_released:    .res INPUT_PLAYERS
+inputs_previous:    .res INPUT_PLAYERS
+
+JOY1 = $4016
+JOY2 = $4017
+
+.segment INPUT_SEGMENT_CODE
+
+; Macro that switches addressing mode using X for 1P vs. 2P games
+.if INPUT_PLAYERS > 1
+    .define IDX ,x
+.else
+    .define IDX
+.endif
+
+read_input:
+    .if INPUT_PLAYERS > 1
+    ldx #INPUT_PLAYERS - 1 ; P2 first, then P1
+    ; X is unused if game is only 1P
+    .endif
+@strobe:
+    ; Strobe controllers so we can start reading
+    lda #$01
+    sta JOY1
+    lsr a
+    sta JOY1
+@player:
+    ; If DCPM is enabled, save current input to check against after polling
+    .if INPUT_DPCM = 1
+    ldy inputs_held IDX
+    .endif
+    lda #$01
+    sta inputs_held IDX
+@roll:
+    ; Roll all eight bits into inputs_held
+    lda JOY1 IDX
+    lsr a
+    rol inputs_held IDX
+    bcc @roll
+
+    ; If DCPM is enabled, keep polling again until the result matches
+    .if INPUT_DPCM = 1
+    tya
+    cmp inputs_held IDX
+    bne @strobe
+    .endif
+
+    ; Calculate released buttons
+    eor #$ff
+    and inputs_previous IDX
+    sta inputs_released idx
+
+    ; Calculate pressed buttons
+    lda inputs_previous IDX
+    eor #$ff
+    and inputs_held IDX
+    sta inputs_pressed IDX
+
+    ; Store current as previous for the next frame
+    lda inputs_held IDX
+    sta inputs_previous IDX
+
+    ; Read the other controller
+    .if INPUT_PLAYERS > 1
+    dex
+    bpl @player
+    .endif
+
+    rts

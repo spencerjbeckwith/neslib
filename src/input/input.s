@@ -1,6 +1,6 @@
 .include "input.inc"
 
-.segment INPUT_SEGMENT_ZP
+.segment INPUT_SEGMENT_ZP : zeropage
 
 inputs_held:        .res INPUT_PLAYERS
 inputs_pressed:     .res INPUT_PLAYERS
@@ -8,7 +8,6 @@ inputs_released:    .res INPUT_PLAYERS
 inputs_previous:    .res INPUT_PLAYERS
 
 JOY1 = $4016
-JOY2 = $4017
 
 .segment INPUT_SEGMENT_CODE
 
@@ -19,10 +18,18 @@ JOY2 = $4017
     .define IDX
 .endif
 
+init_input:
+    lda #$00
+    ldx #INPUT_PLAYERS * 4 - 1
+@loop:
+    sta inputs_held, x
+    dex
+    bpl @loop
+    rts
+
 read_input:
     .if INPUT_PLAYERS > 1
     ldx #INPUT_PLAYERS - 1 ; P2 first, then P1
-    ; X is unused if game is only 1P
     .endif
 @strobe:
     ; Strobe controllers so we can start reading
@@ -31,7 +38,7 @@ read_input:
     lsr a
     sta JOY1
 @player:
-    ; If DCPM is enabled, save current input to check against after polling
+    ; If DPCM is enabled, save current input to check against after polling
     .if INPUT_DPCM = 1
     ldy inputs_held IDX
     .endif
@@ -44,17 +51,19 @@ read_input:
     rol inputs_held IDX
     bcc @roll
 
-    ; If DCPM is enabled, keep polling again until the result matches
+    ; If DPCM is enabled, keep polling again until the result matches
     .if INPUT_DPCM = 1
     tya
     cmp inputs_held IDX
     bne @strobe
+    .else
+    lda inputs_held IDX
     .endif
 
     ; Calculate released buttons
     eor #$ff
     and inputs_previous IDX
-    sta inputs_released idx
+    sta inputs_released IDX
 
     ; Calculate pressed buttons
     lda inputs_previous IDX
@@ -73,3 +82,5 @@ read_input:
     .endif
 
     rts
+
+.undefine IDX

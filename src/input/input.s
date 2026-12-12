@@ -84,3 +84,10 @@ read_input:
     rts
 
 .undefine IDX
+
+; For testing
+.exportzp _inputs_held := inputs_held
+.exportzp _inputs_pressed := inputs_pressed
+.exportzp _inputs_released := inputs_released
+.export _init_input := init_input
+.export _read_input := read_input

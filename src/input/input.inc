@@ -10,9 +10,13 @@ INPUT_MODULE = 1
 .define INPUT_SEGMENT_ZP    "ZEROPAGE"
 .define INPUT_SEGMENT_CODE  "CODE"
 
-; Configuration
+; Configuration: set via -D or edit here
+.ifndef INPUT_PLAYERS
 INPUT_PLAYERS   = 1 ; or 2
+.endif
+.ifndef INPUT_DPCM
 INPUT_DPCM      = 0 ; or 1 if your game uses DPCM
+.endif
 
 ; =============
 ; REQUIREMENTS

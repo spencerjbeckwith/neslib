@@ -28,6 +28,7 @@ INPUT_DPCM      = 0 ; or 1 if your game uses DPCM
 ; USAGE
 ; ======
 ; Copy this file into your source, then .include it
+; Also copy, assemble, and link (or also .include) input.s
 ; Call init_input on game start up
 ;   This sets A to 0, mangles X, and clears out the zero page variables
 ;   This is only necessary if your game doesn't reset RAM on reset

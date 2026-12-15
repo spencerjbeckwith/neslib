@@ -5,13 +5,12 @@
 .ifndef EVENT_MODULE
 EVENT_MODULE = 1
 
-; Manually edit these lines to the segment names your linker will use:
+; Your linker config must specify the following segments:
+; - EVENT_ZP
+; - EVENT_RAM
+; - EVENT_CODE
 
-.define EVENT_SEGMENT_ZP    "ZEROPAGE"
-.define EVENT_SEGMENT_RAM   "BSS"
-.define EVENT_SEGMENT_CODE  "CODE"
-
-; Configuration: set via -D or edit here
+; Configuration: set via -D
 .ifndef EVENT_COUNT
 EVENT_COUNT = 8
 .endif
@@ -25,8 +24,7 @@ EVENT_COUNT = 8
 ; ======
 ; USAGE
 ; ======
-; Copy this file into your source, then .include it
-; Also copy, assemble, and link (or also .include) event.s
+; See usage notes in README.md to download, assemble, and link modules
 ; Call init_events on game start up
 ;   This is only necessary if your game doesn't reset RAM on reset
 ;   This can also be called to reset event state

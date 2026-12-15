@@ -1,5 +1,13 @@
 .include "input.inc"
 
+.ifdef INPUT_TEST
+    .define INPUT_SEGMENT_ZP    "ZEROPAGE"
+    .define INPUT_SEGMENT_CODE  "CODE"
+.else
+    .define INPUT_SEGMENT_ZP    "INPUT_ZP"
+    .define INPUT_SEGMENT_CODE  "INPUT_CODE"
+.endif
+
 .segment INPUT_SEGMENT_ZP : zeropage
 
 inputs_held:        .res INPUT_PLAYERS

@@ -1,5 +1,15 @@
 .include "event.inc"
 
+.ifdef EVENT_TEST
+    .define EVENT_SEGMENT_ZP    "ZEROPAGE"
+    .define EVENT_SEGMENT_RAM   "BSS"
+    .define EVENT_SEGMENT_CODE  "CODE"
+.else
+    .define EVENT_SEGMENT_ZP    "EVENT_ZP"
+    .define EVENT_SEGMENT_RAM   "EVENT_RAM"
+    .define EVENT_SEGMENT_CODE  "EVENT_CODE"
+.endif
+
 .segment EVENT_SEGMENT_ZP : zeropage
 
 add_event_time: .res 1

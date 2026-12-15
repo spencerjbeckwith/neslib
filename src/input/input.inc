@@ -5,12 +5,11 @@
 .ifndef INPUT_MODULE
 INPUT_MODULE = 1
 
-; Manually edit these lines to the segment names your linker will use:
+; Your linker config must specify the following segments:
+; - INPUT_ZP
+; - INPUT_CODE
 
-.define INPUT_SEGMENT_ZP    "ZEROPAGE"
-.define INPUT_SEGMENT_CODE  "CODE"
-
-; Configuration: set via -D or edit here
+; Configuration: set via -D
 .ifndef INPUT_PLAYERS
 INPUT_PLAYERS   = 1 ; or 2
 .endif
@@ -27,8 +26,7 @@ INPUT_DPCM      = 0 ; or 1 if your game uses DPCM
 ; ======
 ; USAGE
 ; ======
-; Copy this file into your source, then .include it
-; Also copy, assemble, and link (or also .include) input.s
+; See usage notes in README.md to download, assemble, and link modules
 ; Call init_input on game start up
 ;   This sets A to 0, mangles X, and clears out the zero page variables
 ;   This is only necessary if your game doesn't reset RAM on reset

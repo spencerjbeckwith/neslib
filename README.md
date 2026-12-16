@@ -32,6 +32,13 @@ lib/neslib/%.s:
 
 Configuration is provided to each module via `-D` defines, and expects your linker config to have specific segments for the module's zeropage, BSS, and code. See each include file for more information.
 
+See [the example project ROM](./example) for a sample Makefile and config.
+
+```sh
+cd example
+make
+```
+
 ## Testing
 
 To run tests for a module, run `test.sh` from that module's directory. For example:

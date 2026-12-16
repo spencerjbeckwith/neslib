@@ -1,3 +1,7 @@
 build/
 *.o
 *.prg
+*.nes
+*.dbg
+example/lib/*
+local.mk

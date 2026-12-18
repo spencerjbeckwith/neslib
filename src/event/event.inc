@@ -6,9 +6,9 @@
 EVENT_MODULE = 1
 
 ; Your linker config must specify the following segments:
-; - EVENT_ZP
-; - EVENT_RAM
-; - EVENT_CODE
+; - NESLIB_ZP
+; - NESLIB_RAM
+; - NESLIB_CODE
 
 ; Configuration: set via -D
 .ifndef EVENT_COUNT

@@ -30,7 +30,9 @@ lib/neslib/%.s:
     curl -fsSL -o $@ https://raw.githubusercontent.com/spencerjbeckwith/neslib/main/src/$*/$*.s
 ```
 
-Configuration is provided to each module via `-D` defines, and expects your linker config to have specific segments for the module's zeropage, BSS, and code. See each include file for more information.
+Configuration is provided to each module via `-D` defines, and expects your linker config to have specific segments for the module's zeropage, RAM, and code. See each include file for more information.
+
+All neslib modules expect the same named segments: `NESLIB_ZP`, `NESLIB_RAM`, and `NESLIB_CODE`.
 
 See [the example project ROM](./example) for a sample Makefile and config.
 

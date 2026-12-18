@@ -4,8 +4,8 @@
     .define INPUT_SEGMENT_ZP    "ZEROPAGE"
     .define INPUT_SEGMENT_CODE  "CODE"
 .else
-    .define INPUT_SEGMENT_ZP    "INPUT_ZP"
-    .define INPUT_SEGMENT_CODE  "INPUT_CODE"
+    .define INPUT_SEGMENT_ZP    "NESLIB_ZP"
+    .define INPUT_SEGMENT_CODE  "NESLIB_CODE"
 .endif
 
 .segment INPUT_SEGMENT_ZP : zeropage
@@ -94,11 +94,10 @@ read_input:
 .undefine IDX
 
 .ifdef INPUT_TEST
-; For testing
-.exportzp _inputs_held := inputs_held
-.exportzp _inputs_pressed := inputs_pressed
-.exportzp _inputs_released := inputs_released
-.exportzp _inputs_previous := inputs_previous
-.export _init_input := init_input
-.export _read_input := read_input
+    .exportzp _inputs_held := inputs_held
+    .exportzp _inputs_pressed := inputs_pressed
+    .exportzp _inputs_released := inputs_released
+    .exportzp _inputs_previous := inputs_previous
+    .export _init_input := init_input
+    .export _read_input := read_input
 .endif

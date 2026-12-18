@@ -6,8 +6,8 @@
 INPUT_MODULE = 1
 
 ; Your linker config must specify the following segments:
-; - INPUT_ZP
-; - INPUT_CODE
+; - NESLIB_ZP
+; - NESLIB_CODE
 
 ; Configuration: set via -D
 .ifndef INPUT_PLAYERS

@@ -5,9 +5,9 @@
     .define EVENT_SEGMENT_RAM   "BSS"
     .define EVENT_SEGMENT_CODE  "CODE"
 .else
-    .define EVENT_SEGMENT_ZP    "EVENT_ZP"
-    .define EVENT_SEGMENT_RAM   "EVENT_RAM"
-    .define EVENT_SEGMENT_CODE  "EVENT_CODE"
+    .define EVENT_SEGMENT_ZP    "NESLIB_ZP"
+    .define EVENT_SEGMENT_RAM   "NESLIB_RAM"
+    .define EVENT_SEGMENT_CODE  "NESLIB_CODE"
 .endif
 
 .segment EVENT_SEGMENT_ZP : zeropage
@@ -131,13 +131,13 @@ add_event:
     rts
 
 .ifdef EVENT_TEST
-.export _add_event_time := add_event_time
-.export _add_event_data := add_event_data
-.export _event_timer    := event_timer
-.export _event_high     := event_high
-.export _event_low      := event_low
-.export _event_data     := event_data
-.export _init_events    := init_events
-.export _run_events     := run_events
-.export _add_event      := add_event
+    .export _add_event_time := add_event_time
+    .export _add_event_data := add_event_data
+    .export _event_timer    := event_timer
+    .export _event_high     := event_high
+    .export _event_low      := event_low
+    .export _event_data     := event_data
+    .export _init_events    := init_events
+    .export _run_events     := run_events
+    .export _add_event      := add_event
 .endif

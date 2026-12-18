@@ -5,7 +5,7 @@ LINKER_FLAGS = -C unrom.cfg
 OUTPUT = test.nes
 
 NESLIB_URL = https://raw.githubusercontent.com/spencerjbeckwith/neslib/main/src
-NESLIB_MODULES := input event
+NESLIB_MODULES := input event prand
 NESLIB_FILES := $(foreach m,$(NESLIB_MODULES),lib/neslib/$(m).inc lib/neslib/$(m).s)
 
 ASM_FILES := $(shell find src -name '*.s')

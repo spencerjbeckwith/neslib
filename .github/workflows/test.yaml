@@ -1,5 +1,9 @@
 name: tests
-on: [push, pull_request]
+on:
+  push:
+    branches: main
+  pull_request:
+    branches: main
 
 jobs:
   discover:
@@ -23,3 +27,12 @@ jobs:
       - run: sudo apt-get update && sudo apt-get install -y cc65
       - working-directory: ${{ matrix.module }}
         run: sh test.sh
+
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cc65
+      - working-directory: example
+        run: make NESLIB_URL="file://$GITHUB_WORKSPACE/src"
+        # ^ This URL is necessary to actually test our changes, not just re-pulling main

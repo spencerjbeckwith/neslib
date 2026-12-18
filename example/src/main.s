@@ -9,16 +9,21 @@
 
 .include "input.inc" ; Possible with the Makefile's -I flag
 .include "event.inc"
+.include "prand.inc"
 
 .segment "CODE"
 Reset:
     ; Typical startup code here...
     jsr init_input ; No import necessary (.inc files uses .global)
     jsr init_events
+    lda #$40
+    sta seed
+    sta seed+1
 Logic:
     ; In reality, wait for vblank before doing frame logic
     jsr read_input
     jsr run_events
+    jsr prand
     jmp Logic
 NMI:
     rti

@@ -10,6 +10,11 @@ STATE_MODULE = 1
 ; - NESLIB_RAM
 ; - NESLIB_CODE
 
+; Configuration: set via -D
+.ifndef SM_SLOTS
+SM_SLOTS = 1
+.endif
+
 ; =============
 ; REQUIREMENTS
 ; =============
@@ -25,7 +30,7 @@ STATE_MODULE = 1
 ; todo
 
 ; Assertions
-; todo
+.assert SM_SLOTS > 0, error, "SM_SLOTS must be greater than 0"
 
 ; Macros
 ; todo

@@ -30,19 +30,21 @@ extern const state_def *sm_table;
 
 extern uint8_t current_state[SM_SLOTS];
 extern uint8_t next_state[SM_SLOTS];
-extern state_fn sm_logic[SM_SLOTS];
-extern state_fn sm_cleanup[SM_SLOTS];
 extern const state_def *sm_routines[SM_SLOTS];
 
 void init_states(void);
 void start_machine(uint16_t slot_and_state);
-void change_state(uint16_t slot_and_state);
 void run_machine(uint8_t slot);
 void stop_machine(uint8_t slot);
 
 static uint16_t combine(uint8_t slot, uint8_t state) {
-    // For these routines, slot goes as A (low byte) and state as X (high byte)
-    return ((uint16_t)state << 8) | slot;
+    // For these routines, state goes as A (low byte) and slot as X (high byte)
+    return ((uint16_t)slot << 8) | state;
+}
+
+// Shim replaces unnecessary assembly routine (save cycles on an rts)
+static void change_state(uint16_t a) {
+    next_state[a >> 8] = (uint8_t)(a);
 }
 
 static void reset(void) {
@@ -68,7 +70,7 @@ static void test_start_machine(void) {
         start_machine(combine(i, SM_SLOTS - 1 - i));
     }
     for (i = 0; i < SM_SLOTS; i++) {
-        CHECK(next_state[i] == 0xff);
+        CHECK(next_state[i] == SM_SLOTS - 1 - i);
         CHECK(sm_routines[i] == states);
     }
     CHECK_TRACE("");
